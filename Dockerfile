@@ -69,6 +69,9 @@ RUN for dir in /app/extensions /app/.agent /app/.agents; do \
       fi; \
     done
 
+# Страхуем build от регрессии, где toolResult может потерять имя до Gemini payload.
+RUN node scripts/patch-pi-ai-transform-messages.mjs
+
 # A2UI bundle may fail under QEMU cross-compilation (e.g. building amd64
 # on Apple Silicon). CI builds natively per-arch so this is a no-op there.
 # Stub it so local cross-arch builds still succeed.
